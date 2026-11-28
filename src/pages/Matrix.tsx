@@ -5,7 +5,7 @@ import { autoAssign } from '../domain/autoAssign';
 import { BRIGADES, LEVEL_LABEL } from '../domain/types';
 import { useApp } from '../data/AppContext';
 import { useLabels } from '../data/labels';
-import { Level, LevelPicker, LineSelect, TypeTag, useLine, usePersistent } from '../ui';
+import { Level, LevelPicker, LineSelect, MobileFold, TypeTag, useLine, usePersistent } from '../ui';
 import { t } from '../i18n';
 import { WorkerEditor } from './Pracownicy';
 import { useTraining } from '../data/training';
@@ -110,6 +110,7 @@ export default function Matrix() {
           <h1>{t('Matrix kompetencji')}</h1>
         </div>
         <div className="row">
+          <MobileFold label={t('Filtry')}>
           <label className="field">
             {t('Zakres')}
             <select value={view} onChange={(e) => setView(e.target.value as 'line' | 'group' | 'plant')}>
@@ -147,6 +148,7 @@ export default function Matrix() {
               ⬇ {t('Braki dokumentów (CSV)')}
             </button>
           )}
+          </MobileFold>
           <label className="field">
             {t('Szukaj')}
             <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('nazwisko')} />
@@ -156,6 +158,7 @@ export default function Matrix() {
 
       <section className="card">
         <div className="card-head">
+          <MobileFold label={t('Legenda')}>
           <div className="legend">
             {[1, 2, 3, 4].map((l) => (
               <span key={l} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
@@ -177,6 +180,7 @@ export default function Matrix() {
               </span>
             )}
           </div>
+          </MobileFold>
           <label className="sub" style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}>
             <input type="checkbox" checked={others} onChange={(e) => setOthers(e.target.checked)} />
             {t('pokaż osoby z innych linii z kwalifikacjami')}

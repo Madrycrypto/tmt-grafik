@@ -9,7 +9,7 @@ import type { AppState, BrigadeId, Exclusion, Line, Pattern } from '../domain/ty
 import { useApp } from '../data/AppContext';
 import { useLabels } from '../data/labels';
 import { holidayName } from '../domain/holidays';
-import { LineOptions, MoreActions, usePersistent, useScope } from '../ui';
+import { LineOptions, MoreActions, MobileFold, usePersistent, useScope } from '../ui';
 import { monthNorm } from '../domain/norm';
 import { patternPeriod, periodLabel, periodMonths, SETTLEMENT_OPTIONS } from '../domain/settlement';
 import { BRIGADE_COLOR, buildPrintWorkbook, printFileName } from '../domain/printExport';
@@ -721,7 +721,9 @@ function RotaGrid({ state, month, pattern, lineIds, norm, label, colorOf, onCycl
             </tbody>
           </table>
         </div>
-        <div className="legend" style={{ marginTop: 12 }}>
+        <div style={{ marginTop: 12 }}>
+        <MobileFold label={t('Legenda')}>
+        <div className="legend">
           {codes.map((c) => {
             const def = state.shiftDefs.find((s) => s.code === c);
             return (
@@ -737,6 +739,8 @@ function RotaGrid({ state, month, pattern, lineIds, norm, label, colorOf, onCycl
           <span><span className="cell c-excluded">✕</span>{t('wyłączone')}</span>
           <span><span className="cell c-holiday">{t('Ś')}</span>{t('święto ustawowe')}{holidaysOff(pattern) ? '' : ` (${t('ten system pracuje w święta')})`}</span>
           <span><span className="cell c-W c-ov">{t('R')}</span>{t('zmiana ręczna')}</span>
+        </div>
+        </MobileFold>
         </div>
     </>
   );

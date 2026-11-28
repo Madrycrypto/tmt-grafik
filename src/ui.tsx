@@ -392,3 +392,18 @@ export function MoreActions({ label, children }: { label: string; children: Reac
     </div>
   );
 }
+
+/** Na komputerze treść widoczna, na telefonie schowana pod przyciskiem (np. Filtry, Legenda). */
+export function MobileFold({ label, children, className }: { label: string; children: ReactNode; className?: string }) {
+  const narrow = useNarrow();
+  const [open, setOpen] = useState(false);
+  if (!narrow) return <>{children}</>;
+  return (
+    <div className={`fold ${className ?? ''}`}>
+      <button type="button" className="btn small" aria-expanded={open} onClick={() => setOpen(!open)}>
+        {label} {open ? '▴' : '▾'}
+      </button>
+      {open && <div className="fold-body">{children}</div>}
+    </div>
+  );
+}
