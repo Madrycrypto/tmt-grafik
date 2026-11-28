@@ -357,3 +357,38 @@ export function DeadlinesCard({ items, onOpen, compact }: { items: Deadline[]; o
     </section>
   );
 }
+
+/** Czy ekran jest wąski (telefon). */
+export function useNarrow(px = 700): boolean {
+  const q = `(max-width: ${px}px)`;
+  const [n, setN] = useState(() => typeof window !== 'undefined' && window.matchMedia(q).matches);
+  useEffect(() => {
+    const m = window.matchMedia(q);
+    const f = () => setN(m.matches);
+    m.addEventListener('change', f);
+    return () => m.removeEventListener('change', f);
+  }, [q]);
+  return n;
+}
+
+/** Na komputerze przyciski obok siebie, na telefonie jedna lista rozwijana. */
+export function MoreActions({ label, children }: { label: string; children: ReactNode }) {
+  const narrow = useNarrow();
+  const [open, setOpen] = useState(false);
+  if (!narrow) return <>{children}</>;
+  return (
+    <div className="more">
+      <button type="button" className="btn" aria-expanded={open} onClick={() => setOpen(!open)}>
+        {label} {open ? '▴' : '▾'}
+      </button>
+      {open && (
+        <>
+          <button type="button" className="more-backdrop" aria-label={t('Zamknij')} onClick={() => setOpen(false)} />
+          <div className="more-list" onClick={() => setOpen(false)}>
+            {children}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}

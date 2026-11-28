@@ -12,7 +12,7 @@ import type { AbsenceReason, Worker, WorkerType } from '../domain/types';
 import { workersCsv } from '../domain/workerImport';
 import { useApp } from '../data/AppContext';
 import { useLabels } from '../data/labels';
-import { DeadlinesCard, Icon, Sheet, TypeTag, LineOptions, scopeLineIds, useScope } from '../ui';
+import { DeadlinesCard, MoreActions, Icon, Sheet, TypeTag, LineOptions, scopeLineIds, useScope } from '../ui';
 import { BulkButtons, ImportSheet, RemoveListSheet, downloadCsv } from './WorkerBulk';
 import HrExportSheet from './HrExport';
 import { TrainingCard } from './Training';
@@ -495,6 +495,7 @@ export default function Pracownicy() {
             </span>
             {t('Dodaj')}
           </button>
+          <MoreActions label={t('Więcej akcji')}>
           <button type="button" className="btn" onClick={() => setSheet('import')}>
             {t('Import listy')}
           </button>
@@ -522,6 +523,7 @@ export default function Pracownicy() {
               {t('Nowa karta')}
             </button>
           )}
+          </MoreActions>
         </div>
       </div>
       <DeadlinesCard items={deadlines(state, todayIso())} onOpen={(id) => { const w = state.workers.find((x) => x.id === id); if (w) setEditing(w); }} />

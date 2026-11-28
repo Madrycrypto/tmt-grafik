@@ -1048,6 +1048,7 @@ export const zh: Record<string, string> = {
   'Dopisek przy linii głównej': '主线后缀',
   'Kolejność': '顺序',
   'Kolejność wyświetlania: 1, 2, 3… Grupa idzie wg najmniejszej liczby swoich linii.': '显示顺序：1、2、3…分组按其产线的最小数字排序。',
+  'Więcej akcji': '更多操作',
   'Zostanie': '剩余',
   'Wklej z Excela': '从Excel粘贴',
   'Wpisz urlopy': '录入休假',
