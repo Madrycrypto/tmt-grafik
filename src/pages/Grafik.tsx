@@ -9,7 +9,7 @@ import type { AppState, BrigadeId, Exclusion, Line, Pattern } from '../domain/ty
 import { useApp } from '../data/AppContext';
 import { useLabels } from '../data/labels';
 import { holidayName } from '../domain/holidays';
-import { LineOptions, usePersistent, useScope } from '../ui';
+import { LineOptions, MoreActions, usePersistent, useScope } from '../ui';
 import { monthNorm } from '../domain/norm';
 import { patternPeriod, periodLabel, periodMonths, SETTLEMENT_OPTIONS } from '../domain/settlement';
 import { BRIGADE_COLOR, buildPrintWorkbook, printFileName } from '../domain/printExport';
@@ -158,12 +158,14 @@ export default function Grafik() {
             {t('Miesiąc')}
             <input className="input" type="month" value={month} onChange={(e) => e.target.value && setMonth(e.target.value)} />
           </label>
+          <MoreActions label={t('Eksport')}>
           <button type="button" className="btn" onClick={printXlsx} title={t('Plik .xlsx ustawiony do wydruku na A4: brygady i lista pracowników, każda brygada na osobnej stronie')}>
             {t('Eksport do Excela (druk)')}
           </button>
           <button type="button" className="btn primary" onClick={() => setHr(true)}>
             {t('Eksport dla kadr')}
           </button>
+          </MoreActions>
         </div>
       </div>
       {hr && <HrExportSheet month={month} onClose={() => setHr(false)} />}

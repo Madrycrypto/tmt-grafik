@@ -6,7 +6,7 @@ import { toast } from '../toast';
 import { addDays, fmtDate, fmtRange, todayIso } from '../domain/dates';
 import { checkDay, DIR_LABEL, fmtMin, planPunches, STATUS_LABEL, STATUS_TONE } from '../domain/punches';
 import type { DayCheck, Punch } from '../domain/punches';
-import { LineOptions, TypeTag, scopeLineIds, useScope } from '../ui';
+import { LineOptions, MoreActions, TypeTag, scopeLineIds, useScope } from '../ui';
 import { RcpWorker } from './RcpWorker';
 import TnaImport from './TnaImport';
 import TnaLive, { TnaBadge, useTna } from './TnaLive';
@@ -171,12 +171,14 @@ export default function Rcp() {
             </div>
           </label>
           {backend.client && <TnaBadge tna={tnaLive} onClick={() => setLive(true)} />}
+          <MoreActions label={t('Więcej akcji')}>
           {canEdit && (
             <button type="button" className="btn ghost" title={t('Wgraj plik z odbiciami z czytnika Comarch TNA (gdy API nie działa)')} onClick={() => setTna(true)}>
               {t('Import z pliku')}
             </button>
           )}
           <a className="btn" href="#/kiosk" target="_blank" rel="noreferrer">{t('Otwórz kiosk')}</a>
+          </MoreActions>
         </div>
       </div>
 
